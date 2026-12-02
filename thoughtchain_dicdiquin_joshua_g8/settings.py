@@ -116,3 +116,7 @@ AUTH_USER_MODEL = 'accounts.CustomUser'
 
 LOGIN_REDIRECT_URL = 'dashboard'
 LOGIN_URL = 'login'
+
+# Custom Error Handlers
+handler404 = 'thoughtchain_dicdiquin_joshua_g8.views.handler404'
+handler500 = 'thoughtchain_dicdiquin_joshua_g8.views.handler500'
