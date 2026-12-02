@@ -1,15 +1,12 @@
 {% extends "base.html" %}
 {% block content %}
-  <h2>Admin Dashboard</h2>
-  <p>Welcome, {{ user.username }}! You are an Admin.</p>
-  
-  <a href="{% url 'node_list' %}">View Your Nodes</a> | 
-  <a href="{% url 'profile' %}">View Profile</a> | 
-  
-  <form method="post" action="{% url 'logout' %}" style="display:inline;">
-    {% csrf_token %}
-    <button type="submit" style="background:none; border:none; color:#2196F3; text-decoration:none; cursor:pointer; padding:0; font-family:inherit; font-size:inherit;">
-        Logout
-    </button>
-  </form>
+  <div class="card">
+      <h2>Admin Dashboard</h2>
+      <p style="color: var(--text-muted); margin-bottom: 1.5rem;">Welcome back, {{ user.username }}.</p>
+      
+      <div style="display: flex; gap: 1rem;">
+          <a href="{% url 'node_list' %}" class="btn btn-primary">View Your Nodes</a>
+          <a href="{% url 'profile' %}" class="btn btn-outline">View Profile</a>
+      </div>
+  </div>
 {% endblock %}
