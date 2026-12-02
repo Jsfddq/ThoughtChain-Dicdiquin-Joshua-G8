@@ -1,10 +1,14 @@
 {% extends "base.html" %}
 {% block content %}
-  <h2>{{ action }} Node</h2>
-  <form method="post">
-    {% csrf_token %}
-    {{ form.as_p }}
-    <button type="submit">{{ action }} Node</button>
-  </form>
-  <p><a href="{% url 'node_list' %}">Cancel</a></p>
+  <div class="card" style="max-width: 600px; margin: 0 auto;">
+      <h2>{{ action }} Node</h2>
+      <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <div style="margin-top: 1.5rem;">
+            <button type="submit" class="btn btn-primary">{{ action }} Node</button>
+            <a href="{% url 'node_list' %}" class="btn btn-link" style="margin-left: 1rem;">Cancel</a>
+        </div>
+      </form>
+  </div>
 {% endblock %}
