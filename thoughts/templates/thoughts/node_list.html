@@ -1,9 +1,23 @@
 {% extends "base.html" %}
 {% block content %}
   <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem;">
-      <h2>Your Thought Nodes</h2>
+      <h2>Thought Nodes</h2>
       <a href="{% url 'node_create' %}" class="btn btn-primary">+ Create New Node</a>
   </div>
+
+  <!-- Admin Toggle Tabs -->
+  {% if user.role == 'admin' %}
+    <div style="display: flex; gap: 1rem; margin-bottom: 2rem; border-bottom: 1px solid #e5e7eb; padding-bottom: 1rem;">
+        <a href="{% url 'node_list' %}" 
+           class="btn {% if view_mode == 'mine' %}btn-primary{% else %}btn-outline{% endif %}">
+           My Nodes
+        </a>
+        <a href="{% url 'node_list' %}?filter=all" 
+           class="btn {% if view_mode == 'all' %}btn-primary{% else %}btn-outline{% endif %}">
+           All System Nodes
+        </a>
+    </div>
+  {% endif %}
 
   {% for node in nodes %}
     <div class="card">
@@ -24,7 +38,7 @@
       <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 1rem;">
           <small style="color: var(--text-muted);">
               Created: {{ node.created_at|date:"M d, Y" }}
-              {% if user.role == 'admin' %} | Author: <strong>{{ node.user.username }}</strong>{% endif %}
+              {% if view_mode == 'all' %} | Author: <strong>{{ node.user.username }}</strong>{% endif %}
           </small>
           
           <div>
@@ -33,14 +47,14 @@
                   <a href="{% url 'link_node' node.pk %}" class="btn btn-outline">Link</a>
                   <a href="{% url 'node_delete' node.pk %}" class="btn btn-danger">Delete</a>
               {% else %}
-                  <span style="color: var(--text-muted); font-size: 0.85rem; font-style: italic;">Read-only (Viewing as Admin)</span>
+                  <span style="color: var(--text-muted); font-size: 0.85rem; font-style: italic;">Read-only</span>
               {% endif %}
           </div>
       </div>
     </div>
   {% empty %}
     <div class="card" style="text-align: center; padding: 3rem;">
-        <p style="color: var(--text-muted);">No nodes found.</p>
+        <p style="color: var(--text-muted);">No nodes found in this view.</p>
         <a href="{% url 'node_create' %}" class="btn btn-primary" style="margin-top: 1rem;">Create your first node</a>
     </div>
   {% endfor %}
