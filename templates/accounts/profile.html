@@ -1,10 +1,25 @@
 {% extends "base.html" %}
 {% block content %}
-  <h2>Your Profile</h2>
-  <p><strong>Username:</strong> {{ user.username }}</p>
-  <p><strong>Email:</strong> {{ user.email }}</p>
-  <p><strong>Role:</strong> {{ user.role|title }}</p>
-  
-  <a href="{% url 'profile_edit' %}">Edit Profile</a> | 
-  <a href="{% url 'dashboard' %}">Back to Dashboard</a>
+  <div class="card">
+      <div class="profile-header">
+          <div class="profile-avatar">
+              {{ user.username|first }}
+          </div>
+          <div>
+              <h2 style="margin-bottom: 0;">{{ user.username }}</h2>
+              <p style="color: var(--text-muted);">{{ user.role|title }} Account</p>
+          </div>
+      </div>
+
+      <div class="profile-info" style="margin-bottom: 2rem;">
+          <p><span class="profile-label">Username:</span> {{ user.username }}</p>
+          <p><span class="profile-label">Email:</span> {{ user.email|default:"Not provided" }}</p>
+          <p><span class="profile-label">Role:</span> {{ user.role|title }}</p>
+      </div>
+
+      <div style="display: flex; gap: 1rem; border-top: 1px solid #e5e7eb; padding-top: 1.5rem;">
+          <a href="{% url 'profile_edit' %}" class="btn btn-primary">Edit Profile</a>
+          <a href="{% url 'dashboard' %}" class="btn btn-outline">Back to Dashboard</a>
+      </div>
+  </div>
 {% endblock %}

@@ -24,6 +24,9 @@
             background-color: var(--bg-color);
             color: var(--text-main);
             line-height: 1.6;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
         }
 
         /* Navigation Bar */
@@ -39,48 +42,65 @@
 
         nav .brand {
             font-weight: 700;
-            font-size: 1.25rem;
+            font-size: 1.5rem;
             color: var(--primary);
             text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        nav .brand::before {
+            content: '🧠'; /* Brain emoji as logo */
+            font-size: 1.5rem;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
         }
 
         /* Main Container */
         .container {
-            max-width: 800px;
+            max-width: 900px;
             margin: 2rem auto;
             padding: 0 1rem;
+            flex: 1;
+            width: 100%;
         }
 
         /* Cards */
         .card {
             background-color: var(--card-bg);
             border-radius: 12px;
-            padding: 1.5rem;
+            padding: 2rem;
             box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05), 0 2px 4px -1px rgba(0,0,0,0.03);
             margin-bottom: 1.5rem;
             border: 1px solid #e5e7eb;
         }
 
-        h2, h3 { margin-bottom: 1rem; color: var(--text-main); }
+        h2, h3 { margin-bottom: 1rem; color: var(--text-main); font-weight: 600; }
 
         /* Buttons */
-        .btn {
+        .btn, input[type="submit"] {
             display: inline-block;
-            padding: 0.5rem 1rem;
+            padding: 0.6rem 1.2rem;
             border-radius: 8px;
             font-weight: 500;
             text-decoration: none;
             cursor: pointer;
             border: none;
-            font-size: 0.9rem;
-            transition: all 0.2s;
+            font-size: 0.95rem;
+            transition: all 0.2s ease;
+            text-align: center;
         }
 
-        .btn-primary {
+        .btn-primary, input[type="submit"] {
             background-color: var(--primary);
             color: white;
         }
-        .btn-primary:hover { background-color: var(--primary-hover); }
+        .btn-primary:hover, input[type="submit"]:hover { background-color: var(--primary-hover); transform: translateY(-1px); }
 
         .btn-outline {
             background-color: transparent;
@@ -100,13 +120,14 @@
             background: none;
             color: var(--text-muted);
             padding: 0;
-            text-decoration: underline;
+            text-decoration: none;
+            border: none;
         }
-        .btn-link:hover { color: var(--text-main); }
+        .btn-link:hover { color: var(--primary); text-decoration: underline; }
 
         /* Forms */
-        form p { margin-bottom: 1rem; }
-        label { display: block; font-weight: 500; margin-bottom: 0.25rem; }
+        form p { margin-bottom: 1.25rem; }
+        label { display: block; font-weight: 500; margin-bottom: 0.5rem; color: var(--text-main); }
         input[type="text"], input[type="password"], input[type="email"], textarea, select {
             width: 100%;
             padding: 0.75rem;
@@ -114,6 +135,7 @@
             border-radius: 8px;
             font-family: inherit;
             font-size: 1rem;
+            transition: border-color 0.2s;
         }
         input:focus, textarea:focus, select:focus {
             outline: none;
@@ -122,38 +144,53 @@
         }
 
         /* Messages */
-        .messages { margin-bottom: 1rem; }
+        .messages { margin-bottom: 1.5rem; }
         .alert {
-            padding: 0.75rem 1rem;
+            padding: 1rem;
             border-radius: 8px;
             margin-bottom: 0.5rem;
             font-weight: 500;
+            display: flex;
+            align-items: center;
         }
-        .alert-success { background-color: #ecfdf5; color: #065f46; border: 1px solid #10b981; }
-        .alert-error { background-color: #fef2f2; color: #991b1b; border: 1px solid #ef4444; }
+        .alert-success { background-color: #ecfdf5; color: #065f46; border-left: 4px solid #10b981; }
+        .alert-error { background-color: #fef2f2; color: #991b1b; border-left: 4px solid #ef4444; }
 
         /* Connections List */
         .connections-box {
-            background-color: #f3f4f6;
+            background-color: #f9fafb;
+            border: 1px solid #e5e7eb;
             border-radius: 8px;
             padding: 1rem;
             margin: 1rem 0;
             font-size: 0.9rem;
         }
         .connections-box ul { list-style-type: none; padding-left: 0; margin-top: 0.5rem; }
-        .connections-box li { margin-bottom: 0.25rem; }
+        .connections-box li { margin-bottom: 0.25rem; display: flex; align-items: center; gap: 0.5rem; }
+        .connections-box li::before { content: '🔗'; font-size: 0.8rem; }
+
+        /* Profile Specific */
+        .profile-header { display: flex; align-items: center; gap: 1.5rem; margin-bottom: 2rem; }
+        .profile-avatar {
+            width: 80px; height: 80px; border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary), #a78bfa);
+            color: white; display: flex; align-items: center; justify-content: center;
+            font-size: 2rem; font-weight: bold; text-transform: uppercase;
+        }
+        .profile-info p { margin-bottom: 0.5rem; font-size: 1.05rem; }
+        .profile-label { font-weight: 600; color: var(--text-muted); width: 100px; display: inline-block; }
     </style>
 </head>
 <body>
     <nav>
         <a href="{% url 'dashboard' %}" class="brand">ThoughtChain</a>
-        <div>
+        <div class="nav-links">
             {% if user.is_authenticated %}
-                <span style="margin-right: 1rem; color: var(--text-muted);">Hello, {{ user.username }}</span>
+                <span style="color: var(--text-muted); margin-right: 0.5rem;">Hello, {{ user.username }}</span>
                 <a href="{% url 'profile' %}" class="btn btn-link">Profile</a>
                 <form method="post" action="{% url 'logout' %}" style="display:inline;">
                     {% csrf_token %}
-                    <button type="submit" class="btn btn-outline" style="margin-left: 0.5rem;">Logout</button>
+                    <button type="submit" class="btn btn-outline">Logout</button>
                 </form>
             {% else %}
                 <a href="{% url 'login' %}" class="btn btn-outline">Login</a>
