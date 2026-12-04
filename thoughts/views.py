@@ -6,13 +6,22 @@ from .forms import NodeForm, NodeLinkForm
 
 @login_required
 def node_list(request):
-    # Role-based visibility: Admin sees all, Member sees only their own
-    if request.user.role == 'admin':
+    # Check if the admin requested to see all nodes
+    show_all = request.GET.get('filter') == 'all'
+    
+    if request.user.role == 'admin' and show_all:
+        # Admin viewing ALL nodes in the system
         nodes = Node.objects.all().order_by('-created_at')
+        view_mode = 'all'
     else:
+        # Everyone viewing their OWN nodes
         nodes = Node.objects.filter(user=request.user).order_by('-created_at')
+        view_mode = 'mine'
         
-    return render(request, 'thoughts/node_list.html', {'nodes': nodes})
+    return render(request, 'thoughts/node_list.html', {
+        'nodes': nodes,
+        'view_mode': view_mode
+    })
 
 @login_required
 def node_create(request):
@@ -30,7 +39,6 @@ def node_create(request):
 
 @login_required
 def node_update(request, pk):
-    # get_object_or_404 ensures users can only edit their own nodes
     node = get_object_or_404(Node, pk=pk, user=request.user)
     if request.method == 'POST':
         form = NodeForm(request.POST, instance=node)
