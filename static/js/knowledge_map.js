@@ -223,7 +223,7 @@ if (nodesDataEl && linksDataEl) {
 
   svg.addEventListener('wheel', (e) => {
     e.preventDefault();
-    const rect = svg.getBoundingClientRect();
+    const rect = wrapper.getBoundingClientRect();
     const mx = e.clientX - rect.left;
     const my = e.clientY - rect.top;
     const delta = e.deltaY > 0 ? 0.9 : 1.1;
