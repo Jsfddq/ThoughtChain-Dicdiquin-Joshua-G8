@@ -15,8 +15,8 @@ if (nodesDataEl && linksDataEl) {
   const n = NODES.length;
   NODES.forEach((node, i) => {
     const angle = (i / Math.max(n, 1)) * 2 * Math.PI;
-  const r = Math.min(100, 50 + n * 15);
-  positions[node.id] = { x: 400 + r * Math.cos(angle), y: 210 + r * Math.sin(angle) };
+  const r = Math.min(105, Math.max(70, n * 22));
+  positions[node.id] = { x: 400 + r * Math.cos(angle), y: 190 + r * Math.sin(angle) };
   });
 
   let selectedId = null;
@@ -28,17 +28,20 @@ if (nodesDataEl && linksDataEl) {
   function centerView() {
     if (NODES.length === 0) return;
     const xs = NODES.map(nd => positions[nd.id].x);
-    const ys = NODES.map(nd => positions[nd.id].y + 20);
-    const minX = Math.min(...xs) - radius - 10;
-    const maxX = Math.max(...xs) + radius + 10;
-    const minY = Math.min(...ys) - radius - 10;
-    const maxY = Math.max(...ys) + radius + 30;
+    const ys = NODES.map(nd => positions[nd.id].y);
+    const minX = Math.min(...xs) - radius - 60;
+    const maxX = Math.max(...xs) + radius + 60;
+    const minY = Math.min(...ys) - radius - 70;
+    const maxY = Math.max(...ys) + radius + 70;
     const contentW = maxX - minX;
     const contentH = maxY - minY;
     const w = wrapper.clientWidth || 800;
-    const h = wrapper.clientHeight || 400;
-    const padding = 70;
-    scale = Math.min(Math.max(0.5, Math.min((w - padding * 2) / contentW, (h - padding * 2) / contentH)), 1.35);
+    const h = wrapper.clientHeight || 420;
+    if (NODES.length === 1 || contentW === 0 || contentH === 0) {
+      scale = 1;
+    } else {
+      scale = Math.min(Math.max(0.45, Math.min((w) / contentW, (h) / contentH)), 1.25);
+    }
     const cx = (minX + maxX) / 2;
     const cy = (minY + maxY) / 2;
     tx = w / 2 - cx * scale;
