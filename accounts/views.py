@@ -5,6 +5,12 @@ from django.views.generic import UpdateView
 from django.urls import reverse_lazy
 from .forms import CustomUserCreationForm
 from .models import CustomUser
+from django.contrib.auth import logout as auth_logout
+
+@login_required
+def logout_view(request):
+    auth_logout(request)
+    return redirect('login')
 
 def register(request):
     if request.method == 'POST':
@@ -26,7 +32,9 @@ def dashboard_redirect(request):
 
 @login_required
 def profile(request):
-    return render(request, 'accounts/profile.html')
+    from thoughts.models import Node
+    node_count = Node.objects.filter(user=request.user).count()
+    return render(request, 'accounts/profile.html', {'node_count': node_count})
 
 class ProfileUpdateView(UpdateView):
     model = CustomUser

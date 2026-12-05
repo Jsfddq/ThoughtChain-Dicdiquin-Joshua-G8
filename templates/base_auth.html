@@ -1,0 +1,49 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}ThoughtChain{% endblock %}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+  <style>
+    :root { --accent:#6d28d9; --accent-light:#8b5cf6; --bg:#f3f4f6; --card:#ffffff; --text:#111827; --muted:#6b7280; --border:#e5e7eb; --danger:#dc2626; }
+    .brand-text {
+      font-family: 'Poppins', sans-serif;
+      font-weight: 600;
+      font-size: 1.5rem;
+      letter-spacing: -0.02em;
+      background: linear-gradient(90deg, #0a0a0a 0%, #3b0764 55%, #9333ea 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    body { font-family:'Inter','Segoe UI',system-ui,-apple-system,sans-serif; background:var(--bg); color:var(--text); min-height:100vh; display:flex; align-items:center; justify-content:center; }
+    .auth-card { width:100%; max-width:420px; background:var(--card); border-radius:16px; padding:2.5rem; box-shadow:0 10px 30px rgba(0,0,0,0.08); border:1px solid var(--border); }
+    .auth-card h2 { text-align:center; margin-bottom:0.5rem; }
+    .auth-card .subtitle { text-align:center; color:var(--muted); margin-bottom:1.5rem; font-size:0.9rem; }
+    .form-group { margin-bottom:1rem; }
+    .form-group label { display:block; font-weight:500; margin-bottom:0.4rem; font-size:0.9rem; }
+    .form-group input { width:100%; padding:0.6rem 0.8rem; border:1px solid var(--border); border-radius:8px; font-size:0.95rem; font-family:inherit; }
+    .form-group input:focus { outline:none; border-color:var(--accent); box-shadow:0 0 0 3px rgba(109,40,217,0.12); }
+    .btn { display:inline-flex; align-items:center; justify-content:center; gap:0.4rem; padding:0.6rem 1.1rem; border-radius:8px; font-size:0.95rem; font-weight:500; text-decoration:none; border:1px solid transparent; cursor:pointer; transition:transform 0.12s,background 0.12s; width:100%; }
+    .btn:hover { transform:translateY(-1px); }
+    .btn-primary { background:var(--accent); color:#fff; }
+    .btn-primary:hover { background:var(--accent-light); }
+    .footer-link { text-align:center; margin-top:1.25rem; font-size:0.9rem; color:var(--muted); }
+    .footer-link a { color:var(--accent); text-decoration:none; font-weight:500; }
+    .brand { text-align:center; font-size:1.5rem; font-weight:700; margin-bottom:1.5rem; color:var(--text); display:flex; align-items:center; justify-content:center; gap:8px; }
+    .brand img { height:36px; width:auto; border-radius:8px; }
+    .brand span { color:var(--accent); }
+    ul.errorlist { list-style:none; color:#dc2626; font-size:0.85rem; margin-top:0.3rem; }
+  </style>
+</head>
+<body>
+  <div class="auth-card">
+    <div class="brand" style="display:flex;align-items:center;justify-content:center;gap:10px;"><img src="{% static 'ThoughtChain_Logo.png' %}" alt="ThoughtChain" style="height:48px;width:auto;border-radius:10px;"><span class="brand-text">ThoughtChain</span></div>
+    {% block content %}{% endblock %}
+  </div>
+</body>
+</html>
