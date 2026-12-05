@@ -10,7 +10,7 @@ from django.contrib.auth import logout as auth_logout
 @login_required
 def logout_view(request):
     auth_logout(request)
-    return redirect('login')
+    return redirect('/login/?splash=1')
 
 def register(request):
     if request.method == 'POST':

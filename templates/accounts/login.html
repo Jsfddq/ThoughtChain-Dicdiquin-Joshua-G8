@@ -1,20 +1,72 @@
 {% extends "base_auth.html" %}
 {% block content %}
-  <h2>Welcome back</h2>
-  <p class="subtitle">Sign in to your ThoughtChain account.</p>
-  <form method="post">
-    {% csrf_token %}
-    <div class="form-group">
-      <label for="id_username">Username</label>
-      {{ form.username }}
+  <div id="splash" style="position:fixed; inset:0; background:#F3F4F6; display:flex; flex-direction:column; align-items:center; justify-content:center; z-index:9999; transition:opacity 0.6s ease;">
+    <svg width="64" height="64" viewBox="0 0 24 24" fill="none" style="animation:splashPulse 1.2s ease-in-out infinite;">
+      <circle cx="6" cy="12" r="3" fill="#7C3AED"/>
+      <circle cx="18" cy="6" r="3" fill="#7C3AED"/>
+      <circle cx="18" cy="18" r="3" fill="#7C3AED"/>
+      <line x1="8.5" y1="10.5" x2="15.5" y2="7.5" stroke="#7C3AED" stroke-width="1.8"/>
+      <line x1="8.5" y1="13.5" x2="15.5" y2="16.5" stroke="#7C3AED" stroke-width="1.8"/>
+    </svg>
+    <div id="splash-text" style="margin-top:1rem; font-family:'Poppins',sans-serif; font-weight:600; font-size:1.5rem; letter-spacing:-0.02em; background:linear-gradient(90deg,#0a0a0a 0%,#3b0764 55%,#9333ea 100%); -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent; opacity:0; transform:translateX(-20px); transition:opacity 0.5s ease, transform 0.5s ease;">ThoughtChain</div>
+    <div style="margin-top:1rem; width:180px; height:3px; background:#E5E7EB; border-radius:2px; overflow:hidden;">
+      <div id="splash-bar" style="height:100%; width:0%; background:#7C3AED; transition:width 0.6s ease;"></div>
     </div>
-    <div class="form-group">
-      <label for="id_password">Password</label>
-      {{ form.password }}
-    </div>
-    <button type="submit" class="btn btn-primary" style="width:100%; justify-content:center;">Sign In</button>
-  </form>
-  <div class="footer-link">
-    Don't have an account? <a href="{% url 'register' %}">Register</a>
   </div>
+  <div id="login-card" style="opacity:0; transform:translateY(16px); transition:opacity 0.6s ease, transform 0.6s ease;">
+    <h2>Welcome back</h2>
+    <p class="subtitle">Sign in to your ThoughtChain account.</p>
+    <form method="post">
+      {% csrf_token %}
+      <div class="form-group">
+        <label for="id_username">Username</label>
+        {{ form.username }}
+      </div>
+      <div class="form-group">
+        <label for="id_password">Password</label>
+        <div style="position:relative;">
+          {{ form.password }}
+          <button type="button" onclick="togglePw()" style="position:absolute; right:0.6rem; top:50%; transform:translateY(-50%); background:none; border:none; cursor:pointer; color:var(--muted); font-size:0.85rem;">Show</button>
+        </div>
+      </div>
+      <button type="submit" class="btn btn-primary" style="width:100%; justify-content:center;">Sign In</button>
+    </form>
+    <div class="footer-link">
+      Don't have an account? <a href="{% url 'register' %}">Register</a>
+    </div>
+  </div>
+  <style>
+    @keyframes splashPulse { 0%,100% { transform:scale(0.85); opacity:0.8; } 50% { transform:scale(1); opacity:1; } }
+  </style>
+  <script>
+    (function() {
+      const splash = document.getElementById('splash');
+      const text = document.getElementById('splash-text');
+      const bar = document.getElementById('splash-bar');
+      const card = document.getElementById('login-card');
+      // sessionStorage toggle: play once per session
+      const params = new URLSearchParams(window.location.search);
+      const forceSplash = params.get('splash') === '1';
+      const played = sessionStorage.getItem('splashPlayed');
+      if (played && !forceSplash) {
+        splash.style.display = 'none';
+        card.style.opacity = '1';
+        card.style.transform = 'translateY(0)';
+        return;
+      }
+      setTimeout(() => { text.style.opacity = '1'; text.style.transform = 'translateX(0)'; bar.style.width = '100%'; }, 600);
+      setTimeout(() => {
+        splash.style.opacity = '0';
+        card.style.opacity = '1';
+        card.style.transform = 'translateY(0)';
+        setTimeout(() => { splash.style.display = 'none'; sessionStorage.setItem('splashPlayed', '1'); }, 600);
+      }, 1800);
+    })();
+    function togglePw() {
+      const input = document.getElementById('id_password');
+      const btn = event.target;
+      if (input.type === 'password') { input.type = 'text'; btn.textContent = 'Hide'; }
+      else { input.type = 'password'; btn.textContent = 'Show'; }
+    }
+  </script>
 {% endblock %}
