@@ -34,12 +34,18 @@ def node_list(request):
 
     chain_map = _build_chain_map(nodes)
 
+    import json
+    nodes_data = [{'id': n.pk, 'title': n.title, 'content': n.description} for n in nodes]
+    links_data = [{'source': l.source_node_id, 'target': l.target_node_id} for l in NodeLink.objects.filter(source_node__in=nodes, target_node__in=nodes)]
+
     return render(request, 'thoughts/node_list.html', {
         'nodes': nodes,
         'view_mode': view_mode,
         'search_query': search_query,
         'sort_by': sort_by,
         'chain_map': chain_map,
+        'nodes_json': json.dumps(nodes_data),
+        'links_json': json.dumps(links_data),
     })
 
 
