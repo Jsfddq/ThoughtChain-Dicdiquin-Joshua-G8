@@ -2,9 +2,9 @@
 {% block content %}
   <div class="map-container" style="position:relative;">
     <h2 style="margin-bottom:0.75rem;">Knowledge Map</h2>
-    <p class="muted" style="margin-bottom:1rem;">Drag nodes, scroll to zoom, click a node for details.</p>
+    <p class="muted" style="margin-bottom:1rem;" id="map-help">Drag nodes, scroll to zoom, click a node for details.</p>
     {% if nodes %}
-    <div id="map-wrapper" style="position:relative; width:100%; height:400px; overflow:hidden; border:1px solid var(--border); border-radius:8px; background:#fafafa;">
+    <div id="map-wrapper" style="position:relative; width:100%; height:400px; overflow:hidden; border:1px solid var(--border); border-radius:8px; background:#fafafa; touch-action:none;">
       <svg id="map-svg" width="100%" height="100%" style="cursor:grab;">
         <defs>
           <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
@@ -71,7 +71,12 @@
   </div>
 
   {% if nodes %}
-  <script>
+    <script>
+      // update help text on mobile
+      if (window.matchMedia('(max-width: 768px)').matches) {
+        const h = document.getElementById('map-help');
+        if (h) h.textContent = 'Drag to pan or move nodes, pinch to zoom, tap a node for details.';
+      }
     const NODES = {{ nodes_json|safe }};
     const LINKS = {{ links_json|safe }};
     const svg = document.getElementById('map-svg');
