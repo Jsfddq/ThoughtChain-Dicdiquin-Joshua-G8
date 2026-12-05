@@ -1,41 +1,22 @@
 {% extends "base.html" %}
 {% block content %}
-<div class="card" style="max-width: 600px; margin: 0 auto;">
-    <h2>{{ action }} Node</h2>
+  <div class="card" style="max-width:640px;">
+    <h2>{% if form.instance.pk %}Edit Thought{% else %}New Thought{% endif %}</h2>
+    <p class="muted" style="margin-bottom:1.5rem;">Capture your idea.</p>
     <form method="post">
-        {% csrf_token %}
-        
-        <div class="form-group">
-            <label for="{{ form.title.id_for_label }}">Title</label>
-            {{ form.title }}
-            {% if form.title.errors %}
-                <div class="field-error">{{ form.title.errors.0 }}</div>
-            {% endif %}
-        </div>
-
-        <div class="form-group">
-            <label for="{{ form.description.id_for_label }}">Description</label>
-            {{ form.description }}
-            {% if form.description.errors %}
-                <div class="field-error">{{ form.description.errors.0 }}</div>
-            {% endif %}
-        </div>
-
-        <div class="form-group">
-            <label for="{{ form.tags.id_for_label }}">Tags (max 5, comma-separated)</label>
-            {{ form.tags }}
-            {% if form.tags.help_text %}
-                <small class="help-text">{{ form.tags.help_text }}</small>
-            {% endif %}
-            {% if form.tags.errors %}
-                <div class="field-error">{{ form.tags.errors.0 }}</div>
-            {% endif %}
-        </div>
-
-        <div class="form-actions">
-            <button type="submit" class="btn btn-primary">{{ action }} Node</button>
-            <a href="{% url 'node_list' %}" class="btn btn-link">Cancel</a>
-        </div>
+      {% csrf_token %}
+      <div class="form-group">
+        <label for="id_title">Title</label>
+        {{ form.title }}
+      </div>
+      <div class="form-group">
+        <label for="id_description">Content</label>
+        {{ form.description }}
+      </div>
+      <div style="display:flex; gap:0.75rem; margin-top:1.25rem;">
+        <button type="submit" class="btn btn-primary">Save</button>
+        <a href="{% url 'node_list' %}" class="btn btn-outline">Cancel</a>
+      </div>
     </form>
-</div>
+  </div>
 {% endblock %}

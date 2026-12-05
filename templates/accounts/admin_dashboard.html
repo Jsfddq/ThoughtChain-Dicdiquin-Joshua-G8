@@ -1,13 +1,12 @@
 {% extends "base.html" %}
 {% block content %}
   <div class="card">
-      <h2>Admin Dashboard</h2>
-      <p style="color: var(--text-muted); margin-bottom: 1.5rem;">Welcome back, {{ user.username }}.</p>
-      
-      <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
-          <a href="{% url 'node_list' %}" class="btn btn-primary">My Nodes</a>
-          <a href="{% url 'node_list' %}?filter=all" class="btn btn-outline">All System Nodes</a>
-          <a href="{% url 'profile' %}" class="btn btn-outline">View Profile</a>
-      </div>
+    <h2>Admin Dashboard</h2>
+    <p class="muted" style="margin-bottom:1.5rem;">Welcome back, {{ user.username }}.</p>
+    <div style="display:flex; gap:1rem; flex-wrap:wrap;">
+      <a href="{% url 'node_list' %}" class="btn btn-primary">My Nodes</a>
+      <a href="{% url 'node_list' %}?filter=all" class="btn btn-outline">All System Nodes</a>
+      <a href="{% url 'profile' %}" class="btn btn-outline">View Profile</a>
+    </div>
   </div>
 {% endblock %}

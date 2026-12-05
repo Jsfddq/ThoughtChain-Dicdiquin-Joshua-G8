@@ -1,12 +1,18 @@
 {% extends "base.html" %}
 {% block content %}
-  <h2>Link Node: {{ source_node.title }}</h2>
-  <p>Select another node to connect to this one:</p>
-  
-  <form method="post">
-    {% csrf_token %}
-    {{ form.as_p }}
-    <button type="submit">Create Link</button>
-  </form>
-  <p><a href="{% url 'node_list' %}">Cancel</a></p>
+  <div class="card" style="max-width:520px;">
+    <h2>Link Node</h2>
+    <p class="muted" style="margin-bottom:1.25rem;">Connect <strong>{{ source_node.title }}</strong> to another node.</p>
+    <form method="post">
+      {% csrf_token %}
+      <div class="form-group">
+        <label for="id_target_node">Target Node</label>
+        {{ form.target_node }}
+      </div>
+      <div style="display:flex; gap:0.75rem; margin-top:1.25rem;">
+        <button type="submit" class="btn btn-primary">Create Link</button>
+        <a href="{% url 'node_list' %}" class="btn btn-outline">Cancel</a>
+      </div>
+    </form>
+  </div>
 {% endblock %}
