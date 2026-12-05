@@ -1,0 +1,1 @@
+web: gunicorn thoughtchain_dicdiquin_joshua_g8.wsgi:application
