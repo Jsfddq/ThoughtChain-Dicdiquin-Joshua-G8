@@ -195,7 +195,14 @@ if (nodesDataEl && linksDataEl) {
       const dist = Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y);
       if (lastPinchDist) {
         const factor = dist / lastPinchDist;
-        scale = Math.min(Math.max(0.4, scale * factor), 3);
+        const rect = wrapper.getBoundingClientRect();
+        const cx = (pts[0].x + pts[1].x) / 2 - rect.left;
+        const cy = (pts[0].y + pts[1].y) / 2 - rect.top;
+        const newScale = Math.min(Math.max(0.4, scale * factor), 3);
+        const f = newScale / scale;
+        tx = cx - (cx - tx) * f;
+        ty = cy - (cy - ty) * f;
+        scale = newScale;
         transform();
       }
       lastPinchDist = dist;
@@ -235,9 +242,9 @@ if (nodesDataEl && linksDataEl) {
   wrapper.appendChild(resetBtn);
   resetBtn.addEventListener('click', () => { scale = 1; centerView(); });
 
-  // dot grid background
-  svg.style.background = 'radial-gradient(circle, #e5e7eb 1px, transparent 1px)';
-  svg.style.backgroundSize = '20px 20px';
+  // dot grid background on wrapper
+  wrapper.style.background = 'radial-gradient(circle, #e5e7eb 1px, transparent 1px)';
+  wrapper.style.backgroundSize = '20px 20px';
 
   drawEdges();
   drawNodes();
