@@ -15,8 +15,8 @@ if (nodesDataEl && linksDataEl) {
   const n = NODES.length;
   NODES.forEach((node, i) => {
     const angle = (i / Math.max(n, 1)) * 2 * Math.PI;
-    const r = Math.min(120, 60 + n * 20);
-    positions[node.id] = { x: 400 + r * Math.cos(angle), y: 200 + r * Math.sin(angle) };
+  const r = Math.min(100, 50 + n * 15);
+  positions[node.id] = { x: 400 + r * Math.cos(angle), y: 210 + r * Math.sin(angle) };
   });
 
   let selectedId = null;
@@ -38,7 +38,7 @@ if (nodesDataEl && linksDataEl) {
     const w = wrapper.clientWidth || 800;
     const h = wrapper.clientHeight || 400;
     const padding = 70;
-    scale = Math.min(Math.max(0.5, Math.min((w - padding * 2) / contentW, (h - padding * 2) / contentH)), 1.5);
+    scale = Math.min(Math.max(0.5, Math.min((w - padding * 2) / contentW, (h - padding * 2) / contentH)), 1.35);
     const cx = (minX + maxX) / 2;
     const cy = (minY + maxY) / 2;
     tx = w / 2 - cx * scale;
