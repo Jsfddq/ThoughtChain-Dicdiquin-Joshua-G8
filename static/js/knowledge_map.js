@@ -14,9 +14,9 @@ if (nodesDataEl && linksDataEl) {
   const radius = 22;
   const n = NODES.length;
   NODES.forEach((node, i) => {
-    const angle = (i / n) * 2 * Math.PI;
-    const r = Math.max(120, n * 30);
-    positions[node.id] = { x: 400 + r * Math.cos(angle), y: 180 + r * Math.sin(angle) };
+    const angle = (i / Math.max(n, 1)) * 2 * Math.PI;
+    const r = Math.min(120, 60 + n * 20);
+    positions[node.id] = { x: 400 + r * Math.cos(angle), y: 200 + r * Math.sin(angle) };
   });
 
   let selectedId = null;
@@ -28,13 +28,19 @@ if (nodesDataEl && linksDataEl) {
   function centerView() {
     if (NODES.length === 0) return;
     const xs = NODES.map(nd => positions[nd.id].x);
-    const ys = NODES.map(nd => positions[nd.id].y);
-    const minX = Math.min(...xs), maxX = Math.max(...xs);
-    const minY = Math.min(...ys), maxY = Math.max(...ys);
-    const cx = (minX + maxX) / 2;
-    const cy = (minY + maxY) / 2;
+    const ys = NODES.map(nd => positions[nd.id].y + 20);
+    const minX = Math.min(...xs) - radius - 10;
+    const maxX = Math.max(...xs) + radius + 10;
+    const minY = Math.min(...ys) - radius - 10;
+    const maxY = Math.max(...ys) + radius + 30;
+    const contentW = maxX - minX;
+    const contentH = maxY - minY;
     const w = wrapper.clientWidth || 800;
     const h = wrapper.clientHeight || 400;
+    const padding = 70;
+    scale = Math.min(Math.max(0.5, Math.min((w - padding * 2) / contentW, (h - padding * 2) / contentH)), 1.5);
+    const cx = (minX + maxX) / 2;
+    const cy = (minY + maxY) / 2;
     tx = w / 2 - cx * scale;
     ty = h / 2 - cy * scale;
     transform();
@@ -88,7 +94,6 @@ if (nodesDataEl && linksDataEl) {
       g.appendChild(label);
       nodesG.appendChild(g);
 
-      // pointer drag
       let dragging = false, ox = 0, oy = 0, moved = false;
       g.addEventListener('pointerdown', (e) => {
         dragging = true; moved = false; g.style.cursor = 'grabbing';
@@ -112,7 +117,6 @@ if (nodesDataEl && linksDataEl) {
       g.addEventListener('pointerup', (e) => {
         if (dragging) { dragging = false; g.style.cursor = 'grab'; g.releasePointerCapture(e.pointerId); }
         if (!moved) {
-          // tap
           selectedId = node.id;
           nodesG.querySelectorAll('circle').forEach(c => { c.setAttribute('stroke-width', '2'); c.setAttribute('filter', 'url(#shadow)'); });
           circle.setAttribute('stroke-width', '4');
@@ -150,9 +154,12 @@ if (nodesDataEl && linksDataEl) {
     document.getElementById('detail-links').innerHTML = linkTitles.length
       ? '<strong>Linked:</strong> ' + linkTitles.join(', ')
       : '<span class="muted">No links</span>';
-    document.getElementById('detail-edit').href = '/nodes/update/' + node.id + '/';
-    document.getElementById('detail-link').href = '/nodes/link/' + node.id + '/';
-    document.getElementById('detail-delete').href = '/nodes/delete/' + node.id + '/';
+    const editUrl = panel.dataset.editUrl || '/nodes/update/';
+    const linkUrl = panel.dataset.linkUrl || '/nodes/link/';
+    const deleteUrl = panel.dataset.deleteUrl || '/nodes/delete/';
+    document.getElementById('detail-edit').href = editUrl + node.id + '/';
+    document.getElementById('detail-link').href = linkUrl + node.id + '/';
+    document.getElementById('detail-delete').href = deleteUrl + node.id + '/';
     panel.style.display = 'block';
   }
 
@@ -162,7 +169,13 @@ if (nodesDataEl && linksDataEl) {
   let lastPinchDist = null;
 
   svg.addEventListener('pointerdown', (e) => {
-    if (e.target === svg || e.target.id === 'viewport' || e.target.tagName === 'svg') {
+    if (e.target === svg || e.target.id === 'viewport' || e.target.tagName === 'svg' || e.target.tagName === 'g') {
+      // only pan if clicking empty space
+    }
+  });
+
+  wrapper.addEventListener('pointerdown', (e) => {
+    if (e.target === svg || e.target.id === 'viewport') {
       pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
       if (pointers.size === 1) {
         panning = true; svg.style.cursor = 'grabbing';
@@ -170,12 +183,11 @@ if (nodesDataEl && linksDataEl) {
       }
     }
   });
-  svg.addEventListener('pointermove', (e) => {
+  wrapper.addEventListener('pointermove', (e) => {
     if (pointers.has(e.pointerId)) {
       pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
     }
     if (pointers.size === 2) {
-      // pinch
       const pts = Array.from(pointers.values());
       const dist = Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y);
       if (lastPinchDist) {
@@ -192,17 +204,24 @@ if (nodesDataEl && linksDataEl) {
       transform();
     }
   });
-  svg.addEventListener('pointerup', (e) => {
+  wrapper.addEventListener('pointerup', (e) => {
     pointers.delete(e.pointerId);
     if (pointers.size < 2) lastPinchDist = null;
     if (panning && pointers.size === 0) { panning = false; svg.style.cursor = 'grab'; }
   });
-  svg.addEventListener('pointercancel', (e) => { pointers.delete(e.pointerId); lastPinchDist = null; });
+  wrapper.addEventListener('pointercancel', (e) => { pointers.delete(e.pointerId); lastPinchDist = null; });
 
   svg.addEventListener('wheel', (e) => {
     e.preventDefault();
+    const rect = svg.getBoundingClientRect();
+    const mx = e.clientX - rect.left;
+    const my = e.clientY - rect.top;
     const delta = e.deltaY > 0 ? 0.9 : 1.1;
-    scale = Math.min(Math.max(0.4, scale * delta), 3);
+    const newScale = Math.min(Math.max(0.4, scale * delta), 3);
+    const factor = newScale / scale;
+    tx = mx - (mx - tx) * factor;
+    ty = my - (my - ty) * factor;
+    scale = newScale;
     transform();
   });
 
@@ -212,6 +231,10 @@ if (nodesDataEl && linksDataEl) {
   resetBtn.style.cssText = 'position:absolute; top:8px; right:8px; padding:4px 8px; font-size:12px; border:1px solid #7C3AED; background:#fff; color:#7C3AED; border-radius:6px; cursor:pointer; z-index:5;';
   wrapper.appendChild(resetBtn);
   resetBtn.addEventListener('click', () => { scale = 1; centerView(); });
+
+  // dot grid background
+  svg.style.background = 'radial-gradient(circle, #e5e7eb 1px, transparent 1px)';
+  svg.style.backgroundSize = '20px 20px';
 
   drawEdges();
   drawNodes();
