@@ -246,7 +246,6 @@ if (nodesDataEl && linksDataEl) {
   wrapper.style.background = 'radial-gradient(circle, #e5e7eb 1px, transparent 1px)';
   wrapper.style.backgroundSize = '20px 20px';
 
-  drawEdges();
-  drawNodes();
-  centerView();
+  window.centerView = centerView;
+  window.setScale = function(v){ scale=v; transform(); const sl=document.getElementById('zoomSlider'); if(sl) sl.value=v; };
 }
