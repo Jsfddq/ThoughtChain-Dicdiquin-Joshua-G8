@@ -95,6 +95,22 @@
         <div class="empty">No nodes yet.</div>
       {% endif %}
     </div>
+    <div class="card">
+      <h3>Registered Members</h3>
+      {% for m in members %}
+      <div class="member-row">
+        <div class="member-left">
+          <div class="avatar-small" style="background:#7C1FD1;">{{ m.username|first|upper }}</div>
+          <div class="member-info">
+            <div class="member-user">{{ m.username }}</div>
+            <div class="member-date">{{ m.email }} · {{ m.role|title }}</div>
+          </div>
+        </div>
+      </div>
+      {% empty %}
+      <div class="empty">No members.</div>
+      {% endfor %}
+    </div>
   </div>
 </div>
 {% endblock %}

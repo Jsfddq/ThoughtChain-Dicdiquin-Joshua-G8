@@ -40,6 +40,7 @@ def dashboard_redirect(request):
             'system_active_links': system_active_links,
             'total_members': total_members,
             'recent_system_nodes': recent_system_nodes,
+            'members': CustomUser.objects.all(),
         })
         return render(request, 'accounts/admin_dashboard.html', context)
     return render(request, 'accounts/member_dashboard.html', context)
