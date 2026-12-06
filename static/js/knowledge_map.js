@@ -1,4 +1,4 @@
-document.addEventListener('DOMContentLoaded', function() {
+function initMap() {
 const nodesDataEl = document.getElementById('nodes-data');
 const linksDataEl = document.getElementById('links-data');
 if (!nodesDataEl || !linksDataEl) return;
@@ -257,5 +257,6 @@ if (!nodesDataEl || !linksDataEl) return;
   window.zoomIn = function(){ const s=document.getElementById('zoomSlider'); if(s){ s.value=Math.min(3,parseFloat(s.value)+0.1); window.setScale(parseFloat(s.value)); } };
   window.zoomOut = function(){ const s=document.getElementById('zoomSlider'); if(s){ s.value=Math.max(0.4,parseFloat(s.value)-0.1); window.setScale(parseFloat(s.value)); } };
   window.setZoom = function(v){ window.setScale(parseFloat(v)); };
-});
+}
+if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initMap); else initMap();
 
