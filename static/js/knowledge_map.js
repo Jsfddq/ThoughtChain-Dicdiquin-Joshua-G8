@@ -1,6 +1,7 @@
+document.addEventListener('DOMContentLoaded', function() {
 const nodesDataEl = document.getElementById('nodes-data');
 const linksDataEl = document.getElementById('links-data');
-if (nodesDataEl && linksDataEl) {
+if (!nodesDataEl || !linksDataEl) return;
   const NODES = JSON.parse(nodesDataEl.textContent);
   const LINKS = JSON.parse(linksDataEl.textContent);
   const svg = document.getElementById('map-svg');
@@ -233,6 +234,7 @@ if (nodesDataEl && linksDataEl) {
     ty = my - (my - ty) * factor;
     scale = newScale;
     transform();
+    const sl=document.getElementById('zoomSlider'); if(sl) sl.value=scale;
   });
 
   // reset button
@@ -246,6 +248,13 @@ if (nodesDataEl && linksDataEl) {
   wrapper.style.background = 'radial-gradient(circle, #e5e7eb 1px, transparent 1px)';
   wrapper.style.backgroundSize = '20px 20px';
 
+  // wire slider
+  const slider = document.getElementById('zoomSlider');
+  if (slider) slider.addEventListener('input', function(){ window.setScale(parseFloat(this.value)); });
+  const zi = document.getElementById('zoom-in'); if (zi) zi.addEventListener('click', function(){ const s=document.getElementById('zoomSlider'); s.value=Math.min(3,parseFloat(s.value)+0.1); window.setScale(parseFloat(s.value)); });
+  const zo = document.getElementById('zoom-out'); if (zo) zo.addEventListener('click', function(){ const s=document.getElementById('zoomSlider'); s.value=Math.max(0.4,parseFloat(s.value)-0.1); window.setScale(parseFloat(s.value)); });
+
   window.centerView = centerView;
   window.setScale = function(v){ scale=v; transform(); const sl=document.getElementById('zoomSlider'); if(sl) sl.value=v; };
-}
+});
+

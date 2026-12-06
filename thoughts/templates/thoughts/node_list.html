@@ -106,7 +106,7 @@
   </div>
   <script type="application/json" id="nodes-data">{{ nodes_json|safe }}</script>
   <script type="application/json" id="links-data">{{ links_json|safe }}</script>
-  <script src="{% static 'js/knowledge_map.js' %}"></script>
+  <script src="{% static 'js/knowledge_map.js' %}?v=2"></script>
   <script>
     function resetView(){ if(window.centerView) window.centerView(); }
     function zoomIn(){ const s=document.getElementById('zoomSlider'); s.value=Math.min(3, parseFloat(s.value)+0.1); setZoom(s.value); }
