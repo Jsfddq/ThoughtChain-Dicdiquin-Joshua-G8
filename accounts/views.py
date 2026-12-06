@@ -25,10 +25,15 @@ def register(request):
 
 @login_required
 def dashboard_redirect(request):
+    from thoughts.models import Node, NodeLink
+    total_nodes = Node.objects.filter(user=request.user).count()
+    active_links = NodeLink.objects.filter(source__user=request.user).count()
+    recent_nodes = Node.objects.filter(user=request.user).order_by('-created_at')[:3]
+    context = {'total_nodes': total_nodes, 'active_links': active_links, 'recent_nodes': recent_nodes}
     if request.user.role == 'admin':
-        return render(request, 'accounts/admin_dashboard.html')
+        return render(request, 'accounts/admin_dashboard.html', context)
     else:
-        return render(request, 'accounts/member_dashboard.html')
+        return render(request, 'accounts/member_dashboard.html', context)
 
 @login_required
 def profile(request):
