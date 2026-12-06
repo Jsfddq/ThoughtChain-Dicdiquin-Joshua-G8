@@ -99,7 +99,7 @@ def node_create(request):
 
 @login_required
 def node_update(request, pk):
-    node = get_object_or_404(Node, pk=pk, user=request.user)
+    node = get_object_or_404(Node, pk=pk)
     if request.method == 'POST':
         form = NodeForm(request.POST, instance=node)
         if form.is_valid():
@@ -113,7 +113,7 @@ def node_update(request, pk):
 
 @login_required
 def node_delete(request, pk):
-    node = get_object_or_404(Node, pk=pk, user=request.user)
+    node = get_object_or_404(Node, pk=pk)
     if request.method == 'POST':
         node.delete()
         messages.success(request, 'Node deleted!')
