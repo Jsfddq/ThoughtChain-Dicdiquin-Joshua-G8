@@ -60,7 +60,7 @@
     <div class="welcome-sub">Welcome back, {{ user.username }}.</div>
     <div class="btn-row">
       <a href="{% url 'node_list' %}" class="btn btn-purple">My Nodes</a>
-      <a href="{% url 'node_list' %}" class="btn btn-outline">All System Nodes</a>
+      <a href="{% url 'node_list' %}?filter=all" class="btn btn-outline">All System Nodes</a>
       <a href="{% url 'profile' %}" class="btn btn-outline">View Profile</a>
     </div>
   </div>
