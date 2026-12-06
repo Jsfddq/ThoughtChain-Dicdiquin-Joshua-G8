@@ -35,12 +35,14 @@ def dashboard_redirect(request):
         system_active_links = NodeLink.objects.count()
         total_members = CustomUser.objects.count()
         recent_system_nodes = Node.objects.select_related('user').order_by('-created_at')[:4]
+        from django.db.models import Count
+        members = CustomUser.objects.annotate(node_count=Count('nodes'))
         context.update({
             'system_total_nodes': system_total_nodes,
             'system_active_links': system_active_links,
             'total_members': total_members,
             'recent_system_nodes': recent_system_nodes,
-            'members': CustomUser.objects.all(),
+            'members': members,
         })
         return render(request, 'accounts/admin_dashboard.html', context)
     return render(request, 'accounts/member_dashboard.html', context)
