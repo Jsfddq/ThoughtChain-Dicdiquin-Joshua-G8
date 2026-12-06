@@ -1,7 +1,7 @@
 from django.shortcuts import render, redirect, get_object_or_404
 from django.contrib.auth.decorators import login_required
 from django.contrib import messages
-from django.http import HttpResponse
+from django.core.exceptions import PermissionDenied
 from django.db.models import Q
 from .models import Node, NodeLink, Tag, ExportLog
 from .forms import NodeForm, NodeLinkForm
@@ -100,7 +100,10 @@ def node_create(request):
 @login_required
 def node_update(request, pk):
     node = get_object_or_404(Node, pk=pk)
+    readonly = node.user != request.user
     if request.method == 'POST':
+        if readonly:
+            raise PermissionDenied
         form = NodeForm(request.POST, instance=node)
         if form.is_valid():
             form.save()
@@ -108,13 +111,16 @@ def node_update(request, pk):
             return redirect('node_list')
     else:
         form = NodeForm(instance=node)
+    if readonly:
+        return render(request, 'thoughts/node_form.html', {'form': form, 'action': 'View', 'readonly': True, 'node': node})
     return render(request, 'thoughts/node_form.html', {'form': form, 'action': 'Update'})
 
 
 @login_required
 def node_delete(request, pk):
     node = get_object_or_404(Node, pk=pk)
-    if request.method == 'POST':
+    if node.user != request.user:
+        raise PermissionDenied
         node.delete()
         messages.success(request, 'Node deleted!')
         return redirect('node_list')

@@ -1,7 +1,14 @@
 {% extends "base.html" %}
 {% block content %}
   <div class="card" style="max-width:640px;">
-    <h2>{% if form.instance.pk %}Edit Thought{% else %}New Thought{% endif %}</h2>
+    <h2>{% if readonly %}View Thought (Read-Only){% elif form.instance.pk %}Edit Thought{% else %}New Thought{% endif %}</h2>
+    {% if readonly %}
+    <p class="muted" style="margin-bottom:1.25rem;">Read-Only — Member Thought by {{ node.user.username }}</p>
+    <div class="form-group"><label>Title</label><input type="text" value="{{ node.title }}" disabled></div>
+    <div class="form-group"><label>Content</label><textarea disabled>{{ node.description }}</textarea></div>
+    <div class="form-group"><label>Created</label><input type="text" value="{{ node.created_at }}" disabled></div>
+    <a href="{% url 'node_list' %}" class="btn btn-outline">Back</a>
+    {% else %}
     <p class="muted" style="margin-bottom:1.5rem;">Capture your idea.</p>
     <form method="post">
       {% csrf_token %}
@@ -18,5 +25,6 @@
         <a href="{% url 'node_list' %}" class="btn btn-outline">Cancel</a>
       </div>
     </form>
+    {% endif %}
   </div>
 {% endblock %}
