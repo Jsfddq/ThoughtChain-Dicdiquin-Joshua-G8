@@ -128,3 +128,4 @@ STATICFILES_DIRS = [
 # Custom Error Handlers
 handler404 = 'thoughtchain_dicdiquin_joshua_g8.views.handler404'
 handler500 = 'thoughtchain_dicdiquin_joshua_g8.views.handler500'
+AUTHENTICATION_BACKENDS = ['accounts.backends.EmailOrUsernameBackend', 'django.contrib.auth.backends.ModelBackend']
