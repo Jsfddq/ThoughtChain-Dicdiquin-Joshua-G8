@@ -2,8 +2,9 @@ function initMap() {
 const nodesDataEl = document.getElementById('nodes-data');
 const linksDataEl = document.getElementById('links-data');
 if (!nodesDataEl || !linksDataEl) return;
-  const NODES = JSON.parse(nodesDataEl.textContent);
-  const LINKS = JSON.parse(linksDataEl.textContent);
+let NODES = [], LINKS = [];
+try { NODES = JSON.parse(nodesDataEl.textContent); } catch (e) { console.error('nodes json parse error', e); }
+try { LINKS = JSON.parse(linksDataEl.textContent); } catch (e) { console.error('links json parse error', e); }
   const svg = document.getElementById('map-svg');
   const viewport = document.getElementById('viewport');
   const edgesG = document.getElementById('edges');
@@ -136,9 +137,9 @@ if (!nodesDataEl || !linksDataEl) return;
 
   function highlightLinks(id) {
     edgesG.querySelectorAll('line').forEach(l => {
-      const s = parseInt(l.getAttribute('data-source'));
-      const t = parseInt(l.getAttribute('data-target'));
-      if (s === id || t === id) {
+    const s = String(l.getAttribute('data-source'));
+    const t = String(l.getAttribute('data-target'));
+    if (s === String(id) || t === String(id)) {
         l.setAttribute('stroke', '#7C3AED'); l.setAttribute('stroke-width', '3');
       } else {
         l.setAttribute('stroke', '#c4b5fd'); l.setAttribute('stroke-width', '2');
@@ -150,7 +151,7 @@ if (!nodesDataEl || !linksDataEl) return;
     const panel = document.getElementById('detail-panel');
     document.getElementById('detail-title').textContent = node.title;
     document.getElementById('detail-content').textContent = node.content || '';
-    const links = LINKS.filter(l => l.source === node.id || l.target === node.id);
+    const links = LINKS.filter(l => String(l.source) === String(node.id) || String(l.target) === String(node.id));
     const linkTitles = links.map(l => {
       const other = NODES.find(n => n.id === (l.source === node.id ? l.target : l.source));
       return other ? other.title : '';
@@ -236,13 +237,6 @@ if (!nodesDataEl || !linksDataEl) return;
     transform();
     const sl=document.getElementById('zoomSlider'); if(sl) sl.value=scale;
   });
-
-  // reset button
-  const resetBtn = document.createElement('button');
-  resetBtn.textContent = 'Reset View';
-  resetBtn.style.cssText = 'position:absolute; top:8px; right:8px; padding:4px 8px; font-size:12px; border:1px solid #7C3AED; background:#fff; color:#7C3AED; border-radius:6px; cursor:pointer; z-index:5;';
-  wrapper.appendChild(resetBtn);
-  resetBtn.addEventListener('click', () => { scale = 1; centerView(); });
 
   // dot grid background on wrapper
   wrapper.style.background = 'radial-gradient(circle, #e5e7eb 1px, transparent 1px)';
