@@ -6,15 +6,22 @@
 <title>ThoughtChain Login</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
   body { margin:0; min-height:100vh; display:flex; align-items:center; justify-content:center; background:#F8FAFC; font-family:Inter,system-ui,sans-serif; position:relative; overflow-x:hidden; }
   body::before { content:""; position:fixed; inset:0; background-image:linear-gradient(#E5E7EB 1px,transparent 1px),linear-gradient(90deg,#E5E7EB 1px,transparent 1px); background-size:32px 32px; z-index:0; pointer-events:none; }
   .corner-svg { position:fixed; z-index:0; pointer-events:none; opacity:0.35; }
   .corner-tl{top:0;left:0}.corner-tr{top:0;right:0}.corner-bl{bottom:0;left:0}.corner-br{bottom:0;right:0}
   @media(max-width:480px){.corner-svg{transform:scale(0.6)}.corner-tr{transform-origin:top right}.corner-bl{transform-origin:bottom left}.corner-br{transform-origin:bottom right}}
-  .login-card { background:#FFFFFF; max-width:420px; width:92%; border-radius:12px; padding:40px 36px; box-shadow:0 10px 30px rgba(15,23,42,0.08); z-index:1; position:relative; }
-  @media(max-width:480px){.login-card{padding:28px 20px}}
+  .split { max-width:1120px; width:90%; margin:0 auto; display:flex; align-items:center; justify-content:space-between; gap:64px; z-index:1; position:relative; }
+  @media(max-width:899px){.split{flex-direction:column;gap:28px;padding:32px 16px;align-items:center}}
+  .hero { flex:1; }
+  @media(max-width:899px){.hero{text-align:center}}
+  .eyebrow { text-transform:uppercase; font-weight:700; color:#7C1FD1; font-size:16px; letter-spacing:0.08em; margin-bottom:14px; }
+  .headline { font-size:clamp(36px,4.2vw,54px); font-weight:800; line-height:1.12; color:#0F172A; letter-spacing:-0.02em; margin:0; }
+  .subheadline { margin-top:18px; font-size:clamp(20px,2.2vw,28px); font-weight:400; color:#1E293B; }
+  .login-card { background:#FFFFFF; width:100%; max-width:420px; flex-shrink:0; border-radius:12px; padding:40px 36px; box-shadow:0 10px 30px rgba(15,23,42,0.08); }
+  @media(max-width:899px){.login-card{padding:28px 20px}}
   .brand{display:flex;align-items:center;justify-content:center;gap:8px;margin-bottom:8px}
   .brand-name{font-weight:700;font-size:20px}.brand-name .dark{color:#111827}.brand-name .purple{color:#7C1FD1}
   .login-title{font-size:22px;font-weight:700;color:#111827;text-align:center;margin:12px 0 4px}
@@ -33,39 +40,83 @@
 </style>
 </head>
 <body>
+<div id="splash" style="position:fixed; inset:0; background:#F3F4F6; display:flex; flex-direction:column; align-items:center; justify-content:center; z-index:9999; transition:opacity 0.6s ease;">
+  <svg width="64" height="64" viewBox="0 0 24 24" fill="none" style="animation:splashPulse 1.2s ease-in-out infinite;">
+    <circle cx="6" cy="12" r="3" fill="#7C3AED"/>
+    <circle cx="18" cy="6" r="3" fill="#7C3AED"/>
+    <circle cx="18" cy="18" r="3" fill="#7C3AED"/>
+    <line x1="8.5" y1="10.5" x2="15.5" y2="7.5" stroke="#7C3AED" stroke-width="1.8"/>
+    <line x1="8.5" y1="13.5" x2="15.5" y2="16.5" stroke="#7C3AED" stroke-width="1.8"/>
+  </svg>
+  <div id="splash-text" style="margin-top:1rem; font-family:'Poppins',sans-serif; font-weight:600; font-size:1.5rem; letter-spacing:-0.02em; background:linear-gradient(90deg,#0a0a0a 0%,#3b0764 55%,#9333ea 100%); -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent; opacity:0; transform:translateX(-20px); transition:opacity 0.5s ease, transform 0.5s ease;">ThoughtChain</div>
+  <div style="margin-top:1rem; width:180px; height:3px; background:#E5E7EB; border-radius:2px; overflow:hidden;">
+    <div id="splash-bar" style="height:100%; width:0%; background:#7C3AED; transition:width 0.6s ease;"></div>
+  </div>
+</div>
 <svg class="corner-svg corner-tl" width="180" height="180" viewBox="0 0 180 180"><g stroke="#111827" stroke-width="1" fill="#111827"><circle cx="20" cy="20" r="3"/><circle cx="60" cy="50" r="3"/><line x1="20" y1="20" x2="60" y2="50"/></g></svg>
 <svg class="corner-svg corner-tr" width="180" height="180" viewBox="0 0 180 180"><g stroke="#7C1FD1" stroke-width="1" fill="#8B2CE2"><circle cx="160" cy="20" r="3"/><circle cx="120" cy="50" r="3"/><line x1="160" y1="20" x2="120" y2="50"/></g></svg>
 <svg class="corner-svg corner-bl" width="180" height="180" viewBox="0 0 180 180"><g stroke="#8B2CE2" stroke-width="1" fill="#7C1FD1"><circle cx="20" cy="160" r="3"/><circle cx="60" cy="130" r="3"/><line x1="20" y1="160" x2="60" y2="130"/></g></svg>
 <svg class="corner-svg corner-br" width="180" height="180" viewBox="0 0 180 180"><g stroke="#111827" stroke-width="1" fill="#111827"><circle cx="160" cy="160" r="3"/><circle cx="120" cy="130" r="3"/><line x1="160" y1="160" x2="120" y2="130"/></g></svg>
 
-<div class="login-card">
-  <div class="brand">
-    <svg width="28" height="28" viewBox="0 0 24 24" fill="none"><circle cx="6" cy="12" r="3" fill="#7C1FD1"/><circle cx="18" cy="6" r="3" fill="#7C1FD1"/><circle cx="18" cy="18" r="3" fill="#7C1FD1"/><line x1="8.5" y1="10.5" x2="15.5" y2="7.5" stroke="#7C1FD1" stroke-width="1.8"/><line x1="8.5" y1="13.5" x2="15.5" y2="16.5" stroke="#7C1FD1" stroke-width="1.8"/></svg>
-    <span class="brand-name"><span class="dark">Thought</span><span class="purple">Chain</span></span>
+<div class="split" id="login-card" style="opacity:0; transform:translateY(16px); transition:opacity 0.6s ease, transform 0.6s ease;">
+  <div class="hero">
+    <div class="eyebrow">THOUGHTCHAIN</div>
+    <h1 class="headline">Connect Ideas.<br>Build Knowledge.</h1>
+    <div class="subheadline">One Thought at a Time</div>
   </div>
-  <h1 class="login-title">Sign in to ThoughtChain</h1>
-  <p class="login-sub">Enter your credentials to access your account</p>
-
-  {% if form.errors %}
-  <div class="alert-error">Invalid username or password. Please try again.</div>
-  {% endif %}
-
-  <form method="post" action="">
-    {% csrf_token %}
-    <div class="form-group">
-      <label for="id_username">Email</label>
-      <input type="text" name="username" id="id_username" placeholder="name@example.com" required>
+  <div class="login-card">
+    <div class="brand">
+      <svg width="28" height="28" viewBox="0 0 24 24" fill="none"><circle cx="6" cy="12" r="3" fill="#7C1FD1"/><circle cx="18" cy="6" r="3" fill="#7C1FD1"/><circle cx="18" cy="18" r="3" fill="#7C1FD1"/><line x1="8.5" y1="10.5" x2="15.5" y2="7.5" stroke="#7C1FD1" stroke-width="1.8"/><line x1="8.5" y1="13.5" x2="15.5" y2="16.5" stroke="#7C1FD1" stroke-width="1.8"/></svg>
+      <span class="brand-name"><span class="dark">Thought</span><span class="purple">Chain</span></span>
     </div>
-    <div class="form-group">
-      <div class="pw-row">
-        <label for="id_password">Password</label>
-        <a href="#">Forgot password?</a>
+    <h1 class="login-title">Sign in to ThoughtChain</h1>
+    <p class="login-sub">Enter your credentials to access your account</p>
+
+    {% if form.errors %}
+    <div class="alert-error">Invalid username or password. Please try again.</div>
+    {% endif %}
+
+    <form method="post" action="">
+      {% csrf_token %}
+      <div class="form-group">
+        <label for="id_username">Email</label>
+        <input type="text" name="username" id="id_username" placeholder="name@example.com" required>
       </div>
-      <input type="password" name="password" id="id_password" placeholder="••••••••" required>
-    </div>
-    <button type="submit" class="btn-signin">Sign In</button>
-  </form>
-  <div class="footer-link"><a href="{% url 'register' %}">Create an account</a></div>
+      <div class="form-group">
+        <div class="pw-row">
+          <label for="id_password">Password</label>
+          <a href="#">Forgot password?</a>
+        </div>
+        <input type="password" name="password" id="id_password" placeholder="••••••••" required>
+      </div>
+      <button type="submit" class="btn-signin">Sign In</button>
+    </form>
+    <div class="footer-link"><a href="{% url 'register' %}">Create an account</a></div>
+  </div>
 </div>
+<script>
+  (function() {
+    const splash = document.getElementById('splash');
+    const text = document.getElementById('splash-text');
+    const bar = document.getElementById('splash-bar');
+    const card = document.getElementById('login-card');
+    const params = new URLSearchParams(window.location.search);
+    const forceSplash = params.get('splash') === '1';
+    const played = sessionStorage.getItem('splashPlayed');
+    if (played && !forceSplash) {
+      splash.style.display = 'none';
+      card.style.opacity = '1';
+      card.style.transform = 'translateY(0)';
+      return;
+    }
+    setTimeout(() => { text.style.opacity = '1'; text.style.transform = 'translateX(0)'; bar.style.width = '100%'; }, 600);
+    setTimeout(() => {
+      splash.style.opacity = '0';
+      card.style.opacity = '1';
+      card.style.transform = 'translateY(0)';
+      setTimeout(() => { splash.style.display = 'none'; sessionStorage.setItem('splashPlayed', '1'); }, 600);
+    }, 1800);
+  })();
+</script>
 </body>
 </html>
