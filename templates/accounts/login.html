@@ -87,7 +87,10 @@
           <label for="id_password">Password</label>
           <a href="#">Forgot password?</a>
         </div>
-        <input type="password" name="password" id="id_password" placeholder="••••••••" required>
+        <div style="position:relative;">
+          <input type="password" name="password" id="id_password" placeholder="••••••••" required style="padding-right:52px;">
+          <button type="button" onclick="togglePw()" style="position:absolute; right:0.6rem; top:50%; transform:translateY(-50%); background:none; border:none; cursor:pointer; color:#6B7280; font-size:0.85rem;">Show</button>
+        </div>
       </div>
       <button type="submit" class="btn-signin">Sign In</button>
     </form>
@@ -117,6 +120,14 @@
       setTimeout(() => { splash.style.display = 'none'; sessionStorage.setItem('splashPlayed', '1'); }, 600);
     }, 1800);
   })();
+</script>
+<script>
+function togglePw() {
+  const input = document.getElementById('id_password');
+  const btn = event.target;
+  if (input.type === 'password') { input.type = 'text'; btn.textContent = 'Hide'; }
+  else { input.type = 'password'; btn.textContent = 'Show'; }
+}
 </script>
 </body>
 </html>
