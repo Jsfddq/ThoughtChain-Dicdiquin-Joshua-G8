@@ -248,9 +248,16 @@ try { LINKS = JSON.parse(linksDataEl.textContent); } catch (e) { console.error('
   const zi = document.getElementById('zoom-in'); if (zi) zi.addEventListener('click', function(){ const s=document.getElementById('zoomSlider'); s.value=Math.min(3,parseFloat(s.value)+0.1); window.setScale(parseFloat(s.value)); });
   const zo = document.getElementById('zoom-out'); if (zo) zo.addEventListener('click', function(){ const s=document.getElementById('zoomSlider'); s.value=Math.max(0.4,parseFloat(s.value)-0.1); window.setScale(parseFloat(s.value)); });
 
+  window.centerView = centerView;
+  window.setScale = function(v){ scale=v; transform(); const sl=document.getElementById('zoomSlider'); if(sl) sl.value=v; };
   window.zoomIn = function(){ const s=document.getElementById('zoomSlider'); if(s){ s.value=Math.min(3,parseFloat(s.value)+0.1); window.setScale(parseFloat(s.value)); } };
   window.zoomOut = function(){ const s=document.getElementById('zoomSlider'); if(s){ s.value=Math.max(0.4,parseFloat(s.value)-0.1); window.setScale(parseFloat(s.value)); } };
   window.setZoom = function(v){ window.setScale(parseFloat(v)); };
+
+  // draw
+  drawEdges();
+  drawNodes();
+  centerView();
 }
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initMap); else initMap();
 
