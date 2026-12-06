@@ -30,10 +30,19 @@ def dashboard_redirect(request):
     active_links = NodeLink.objects.filter(source_node__user=request.user).count()
     recent_nodes = Node.objects.filter(user=request.user).order_by('-created_at')[:3]
     context = {'total_nodes': total_nodes, 'active_links': active_links, 'recent_nodes': recent_nodes}
-    if request.user.role == 'admin':
+    if request.user.role == 'admin' or request.user.is_staff or request.user.is_superuser:
+        system_total_nodes = Node.objects.count()
+        system_active_links = NodeLink.objects.count()
+        total_members = CustomUser.objects.count()
+        recent_system_nodes = Node.objects.select_related('user').order_by('-created_at')[:4]
+        context.update({
+            'system_total_nodes': system_total_nodes,
+            'system_active_links': system_active_links,
+            'total_members': total_members,
+            'recent_system_nodes': recent_system_nodes,
+        })
         return render(request, 'accounts/admin_dashboard.html', context)
-    else:
-        return render(request, 'accounts/member_dashboard.html', context)
+    return render(request, 'accounts/member_dashboard.html', context)
 
 @login_required
 def profile(request):
@@ -43,10 +52,9 @@ def profile(request):
 
 class ProfileUpdateView(UpdateView):
     model = CustomUser
-    fields = ['username', 'email'] # Users can edit these fields
+    fields = ['username', 'email']
     template_name = 'accounts/profile_edit.html'
     success_url = reverse_lazy('profile')
 
-    # This ensures a user can ONLY edit their own profile
     def get_object(self, queryset=None):
         return self.request.user
