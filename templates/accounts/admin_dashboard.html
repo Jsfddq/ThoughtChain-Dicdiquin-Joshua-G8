@@ -83,7 +83,7 @@
         <div class="members-list">
           {% for m in members %}
           <div class="member-row">
-            <div class="avatar-small" style="background:{% if m.is_staff or m.is_superuser %}#7C1FD1{% else %}#4F46E5{% endif %};">{{ m.username|first|upper }}</div>
+            <div class="avatar-small" style="background:#4F46E5;">{{ m.username|first|upper }}</div>
             <div class="member-info">
               <div class="name-row">
                 <span class="member-name">{{ m.username }}</span>
