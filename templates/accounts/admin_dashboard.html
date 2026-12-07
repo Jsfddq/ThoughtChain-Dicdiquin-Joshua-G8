@@ -121,7 +121,7 @@
         {% for node in recent_system_nodes %}
         <div class="member-row-detail">
           <div class="member-left">
-            <div class="avatar-small" style="background:{% cycle '#7C1FD1' '#0D9488' '#1E3A8A' '#6D28D9' %};">{{ node.user.username|first|upper }}</div>
+            <div class="avatar-small" style="background:#7C1FD1;">{{ node.user.username|first|upper }}</div>
             <div class="member-info2">
               <div class="member-user">User: {{ node.user.username }}</div>
               <div class="member-title">{{ node.title }} <span class="member-date">{{ node.created_at|date:"M d" }}</span></div>
