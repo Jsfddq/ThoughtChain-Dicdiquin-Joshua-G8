@@ -27,7 +27,8 @@ def register(request):
 def dashboard_redirect(request):
     from thoughts.models import Node, NodeLink
     total_nodes = Node.objects.filter(user=request.user).count()
-    active_links = NodeLink.objects.filter(source_node__user=request.user).count()
+    from django.db.models import Q
+    active_links = NodeLink.objects.filter(Q(source_node__user=request.user) | Q(target_node__user=request.user)).distinct().count()
     recent_nodes = Node.objects.filter(user=request.user).order_by('-created_at')[:3]
     context = {'total_nodes': total_nodes, 'active_links': active_links, 'recent_nodes': recent_nodes}
     if request.user.role == 'admin' or request.user.is_staff or request.user.is_superuser:
@@ -49,9 +50,11 @@ def dashboard_redirect(request):
 
 @login_required
 def profile(request):
-    from thoughts.models import Node
+    from thoughts.models import Node, NodeLink
+    from django.db.models import Q
     node_count = Node.objects.filter(user=request.user).count()
-    return render(request, 'accounts/profile.html', {'node_count': node_count})
+    active_links = NodeLink.objects.filter(Q(source_node__user=request.user) | Q(target_node__user=request.user)).distinct().count()
+    return render(request, 'accounts/profile.html', {'node_count': node_count, 'active_links': active_links})
 
 class ProfileUpdateView(UpdateView):
     model = CustomUser
