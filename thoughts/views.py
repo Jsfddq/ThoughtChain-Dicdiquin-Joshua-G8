@@ -122,6 +122,7 @@ def node_delete(request, pk):
     node = get_object_or_404(Node, pk=pk)
     if node.user != request.user:
         raise PermissionDenied
+    if request.method == 'POST':
         node.delete()
         messages.success(request, 'Node deleted!')
         return redirect('node_list')
