@@ -29,9 +29,9 @@ def node_list(request):
         ).distinct()
 
     if sort_by == 'tag':
-        nodes = nodes.order_by('tags__name', '-created_at')
+        nodes = nodes.order_by('tags__name', '-updated_at')
     else:
-        nodes = nodes.order_by('-created_at')
+        nodes = nodes.order_by('-updated_at')
 
     chain_map = _build_chain_map(nodes)
 
@@ -152,9 +152,9 @@ def export_nodes(request):
     show_all = request.GET.get('filter') == 'all'
     
     if request.user.role == 'admin' and show_all:
-        nodes = Node.objects.all().prefetch_related('tags', 'user').order_by('-created_at')
+        nodes = Node.objects.all().prefetch_related('tags', 'user').order_by('-updated_at')
     else:
-        nodes = Node.objects.filter(user=request.user).prefetch_related('tags').order_by('-created_at')
+        nodes = Node.objects.filter(user=request.user).prefetch_related('tags').order_by('-updated_at')
 
     links = NodeLink.objects.filter(
         source_node__in=nodes,

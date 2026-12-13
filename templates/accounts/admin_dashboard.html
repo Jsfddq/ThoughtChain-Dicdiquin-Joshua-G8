@@ -124,7 +124,7 @@
             <div class="avatar-small" style="background:#7C1FD1;">{{ node.user.username|first|upper }}</div>
             <div class="member-info2">
               <div class="member-user">User: {{ node.user.username }}</div>
-              <div class="member-title">{{ node.title }} <span class="member-date">{{ node.created_at|date:"M d" }}</span></div>
+              <div class="member-title">{{ node.title }} <span class="member-date">{{ node.updated_at|date:"M d, Y g:i A" }}</span></div>
               <span class="tag-pill">{{ node.description|truncatechars:24 }}</span>
             </div>
           </div>

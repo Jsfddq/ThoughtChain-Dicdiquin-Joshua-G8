@@ -6,7 +6,8 @@
     <p class="muted" style="margin-bottom:1.25rem;">Read-Only — Member Thought by {{ node.user.username }}</p>
     <div class="form-group"><label>Title</label><input type="text" value="{{ node.title }}" disabled></div>
     <div class="form-group"><label>Content</label><textarea disabled>{{ node.description }}</textarea></div>
-    <div class="form-group"><label>Created</label><input type="text" value="{{ node.created_at }}" disabled></div>
+    <div class="form-group"><label>Created</label><input type="text" value="{{ node.created_at|date:'M d, Y g:i A' }}" disabled></div>
+    <div class="form-group"><label>Last Updated</label><input type="text" value="{{ node.updated_at|date:'M d, Y g:i A' }}" disabled></div>
     <a href="{% url 'node_list' %}" class="btn btn-outline">Back</a>
     {% else %}
     <p class="muted" style="margin-bottom:1.5rem;">Capture your idea.</p>

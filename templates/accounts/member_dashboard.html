@@ -81,7 +81,7 @@
               <div class="recent-preview">{{ node.description|truncatechars:40 }}</div>
             </div>
           </div>
-          <div class="recent-date">{{ node.created_at|date:"M d" }}</div>
+          <div class="recent-date">{{ node.updated_at|date:"M d, Y g:i A" }}</div>
         </div>
         {% endfor %}
       {% else %}
